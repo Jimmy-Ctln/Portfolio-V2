@@ -1,0 +1,199 @@
+---
+import Reveal from '../components/Reveal.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { approachCards } from '../data/approach';
+import { projects } from '../data/projects';
+import { skillGroups } from '../data/skills';
+import { fullstackExperience, fullstackFormations } from '../data/experiences';
+
+const accentText: Record<string, string> = { teal: 'text-teal', blue: 'text-blue', purple: 'text-purple' };
+---
+
+<section id="ch1" class="relative z-3 mx-auto max-w-[1320px] px-[7vw] pt-[16vh] pb-[9vh]">
+  <div
+    class="pointer-events-none absolute top-[6vh] right-[4vw] size-[560px] rounded-full blur-[34px]"
+    style="background:radial-gradient(circle,rgba(127,224,208,.08),rgba(110,168,230,.05) 50%,transparent 72%);animation:pf-drift 18s ease-in-out infinite;"
+  >
+  </div>
+
+  <Reveal cover={22} class="flex items-start [gap:clamp(12px,3vw,40px)]">
+    <span
+      class="flex-none font-display text-[clamp(48px,15vw,240px)] leading-[0.78] font-bold text-transparent [-webkit-text-stroke:1.4px_rgba(127,224,208,.42)]"
+      >01</span
+    >
+    <div class="pt-1.5">
+      <div class="mb-3 font-mono text-xs tracking-[0.3em] text-teal">LE PRÉSENT</div>
+      <h2 class="m-0 font-display text-[clamp(34px,5.2vw,72px)] leading-[0.98] font-semibold tracking-[-0.01em]">
+        Développeur<br />Fullstack
+      </h2>
+    </div>
+  </Reveal>
+
+  <Reveal as="p" cover={24} class="mt-10 max-w-[710px] text-[clamp(18px,1.8vw,22px)] leading-[1.62] font-light text-[#b3bcc9] text-pretty">
+    Aujourd'hui, je conçois et développe des applications de bout en bout. Du pixel de l'interface à
+    l'architecture de l'API, je tiens toute la chaîne — avec une obsession&nbsp;: livrer un produit qui répond
+    vraiment à un besoin.
+  </Reveal>
+
+  <!-- terminal -->
+  <Reveal
+    cover={26}
+    class="mt-16 max-w-[760px] overflow-hidden rounded-2xl border border-[rgba(127,224,208,.18)] bg-[rgba(10,14,22,.55)] shadow-[0_40px_110px_-55px_rgba(0,0,0,.85)] backdrop-blur-md"
+  >
+    <div class="flex items-center gap-2.25 border-b border-white/5 px-4.5 py-3.5">
+      <span class="size-2.75 rounded-full bg-[rgba(224,139,176,.7)]"></span>
+      <span class="size-2.75 rounded-full bg-[rgba(230,200,130,.7)]"></span>
+      <span class="size-2.75 rounded-full bg-[rgba(127,224,208,.7)]"></span>
+      <span class="ml-2.5 font-mono text-[12px] text-dim">~/jimmy/profile.ts</span>
+    </div>
+    <pre id="pf-terminal-code" class="m-0 overflow-x-auto p-6 px-6.5 font-mono text-[14.5px] leading-[1.72] whitespace-pre-wrap break-words text-teal"><span class="text-blue">const</span> jimmy = {'{'}
+  role:     <span class="text-text">"Fullstack Developer"</span>,
+  building: <span class="text-text">"FriendSpot"</span>,
+  approche: [<span class="text-text">"produit", "code propre", "perf"</span>],
+  frontend: [<span class="text-text">"React", "React Native", "Vue"</span>],
+  backend:  [<span class="text-text">"Node / NestJS", "Python", "API REST"</span>],
+  data:     [<span class="text-text">"PostgreSQL", "MongoDB", "RabbitMQ"</span>],
+  status:   <span class="text-text">"open to build"</span>,
+{'}'};
+
+<span class="text-dim">// du pixel à l'API — je tiens toute la chaîne.</span>
+<span class="text-blue">export default</span> jimmy;<span class="ml-0.5 inline-block h-4 w-2.25 -translate-y-0.5 bg-teal [animation:pf-blink_1s_steps(1)_infinite]"></span></pre>
+  </Reveal>
+
+  <!-- approche -->
+  <div class="mt-22.5">
+    <Reveal cover={20} class="mb-6.5 font-mono text-[12px] tracking-[0.24em] text-dim">// APPROCHE</Reveal>
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4.5">
+      {
+        approachCards.map((card, i) => (
+          <Reveal cover={24 + i * 4} class="rounded-[14px] border border-white/8 bg-white/1.5 p-6.5 backdrop-blur-[3px] transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-white/20">
+            <div class:list={['mb-2.5 font-display text-[20px] font-semibold', accentText[card.accent]]}>{card.title}</div>
+            <div class="text-[15.5px] leading-[1.55] font-light text-muted">{card.description}</div>
+          </Reveal>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- projets -->
+  <div class="mt-24">
+    <Reveal cover={20} class="mb-7.5 flex flex-wrap items-baseline gap-3.5">
+      <span class="font-display text-[clamp(24px,3vw,34px)] font-semibold">Projets réalisés</span>
+      <span class="font-mono text-[12px] tracking-[0.16em] text-dim">SÉLECTION</span>
+    </Reveal>
+
+    {projects.map((project) => <ProjectCard project={project} />)}
+  </div>
+
+  <!-- competences -->
+  <div class="mt-24">
+    <Reveal cover={20} class="mb-7.5 flex flex-wrap items-center gap-3.5">
+      <span class="font-display text-[clamp(24px,3vw,34px)] font-semibold">Stack technique</span>
+      <span class="inline-flex items-center gap-1.75 font-mono text-[11.5px] tracking-[0.14em] text-teal">
+        <span class="size-2 rounded-full bg-teal shadow-[0_0_8px_rgba(127,224,208,.8)] [animation:pf-pulse_1.6s_infinite]"></span>
+        SYSTEM ONLINE
+      </span>
+    </Reveal>
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
+      {
+        skillGroups.map((group, i) => (
+          <Reveal cover={24 + i * 3} class="rounded-[14px] border border-white/8 bg-white/1.5 p-5.5 backdrop-blur-[3px] transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-white/20">
+            <div class:list={['mb-4 font-mono text-[12px] tracking-[0.18em]', accentText[group.accent]]}>{group.label}</div>
+            <div class="text-sm leading-[1.7] font-light text-[#c4ccd8]">{group.items.join(' · ')}</div>
+          </Reveal>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- experience / formation -->
+  <div class="mt-24 grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4.5">
+    <Reveal
+      cover={26}
+      class="rounded-2xl border border-[rgba(127,224,208,.16)] bg-[linear-gradient(160deg,rgba(127,224,208,.04),rgba(255,255,255,.01))] p-7.5 backdrop-blur-[3px] transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-[rgba(127,224,208,.32)]"
+    >
+      <div class="mb-2 flex flex-wrap items-baseline justify-between gap-1.5">
+        <span class="font-mono text-[12px] tracking-[0.16em] text-teal">{fullstackExperience.badge}</span>
+        <span class="font-mono text-[12px] text-dim">{fullstackExperience.period}</span>
+      </div>
+      <h3 class="mb-1 font-display text-2xl font-semibold">{fullstackExperience.title}</h3>
+      <div class="mb-4 text-sm font-medium text-teal">{fullstackExperience.org}</div>
+      <ul class="m-0 list-disc pl-4.5 text-sm leading-[1.65] font-light text-muted">
+        {fullstackExperience.bullets?.map((bullet) => <li>{bullet}</li>)}
+      </ul>
+    </Reveal>
+    <Reveal cover={29} class="rounded-2xl border border-white/8 bg-white/1.5 p-7.5 backdrop-blur-[3px] transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-white/20">
+      <div class="mb-5.5 font-mono text-[12px] tracking-[0.16em] text-blue">FORMATIONS DEV</div>
+      <div class="flex flex-col gap-5.5">
+        {fullstackFormations.map((formation, i) => (
+          <>
+            {i > 0 && <div class="h-px bg-white/6" />}
+            <div class="flex gap-4">
+              <div class="min-w-21 pt-0.75 font-mono text-[12px] text-dim">{formation.badge}</div>
+              <div>
+                <div class="font-display text-[16px] font-semibold">{formation.title}</div>
+                <div class="mt-0.75 text-[14.5px] font-light text-muted">{formation.org}</div>
+              </div>
+            </div>
+          </>
+        ))}
+      </div>
+    </Reveal>
+  </div>
+</section>
+
+<script>
+  const pre = document.getElementById('pf-terminal-code');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (pre && !reduceMotion) {
+    const original = pre.cloneNode(true);
+    pre.textContent = '';
+    pre.setAttribute('aria-label', original.textContent ?? '');
+
+    const typeNode = (sourceNode: Node, target: Node, delay: () => number): Promise<void> => {
+      if (sourceNode.nodeType === Node.TEXT_NODE) {
+        const text = sourceNode.textContent ?? '';
+        const textNode = document.createTextNode('');
+        target.appendChild(textNode);
+        let i = 0;
+        return new Promise((resolve) => {
+          const step = () => {
+            if (i >= text.length) return resolve();
+            textNode.textContent += text[i];
+            i++;
+            setTimeout(step, delay());
+          };
+          step();
+        });
+      }
+      if (sourceNode.nodeType === Node.ELEMENT_NODE) {
+        const el = sourceNode as Element;
+        const clone = document.createElement(el.tagName);
+        for (const attr of Array.from(el.attributes)) clone.setAttribute(attr.name, attr.value);
+        target.appendChild(clone);
+        return typeChildren(el, clone, delay);
+      }
+      return Promise.resolve();
+    };
+
+    const typeChildren = async (source: Node, target: Node, delay: () => number) => {
+      for (const child of Array.from(source.childNodes)) {
+        await typeNode(child, target, delay);
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            observer.disconnect();
+            typeChildren(original, pre, () => 8 + Math.random() * 18);
+          }
+        }
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(pre);
+  }
+</script>

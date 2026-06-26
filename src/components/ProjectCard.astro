@@ -1,0 +1,118 @@
+---
+import type { Project } from '../types';
+import TechBadge from './TechBadge.astro';
+import ImageSlot from './ImageSlot.astro';
+import Reveal from './Reveal.astro';
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+---
+
+<Reveal
+  cover={24}
+  class:list={[
+    'group grid overflow-hidden rounded-[18px] bg-[rgba(10,14,22,.4)] backdrop-blur-md transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(0,0,0,.6)]',
+    project.featured
+      ? 'grid-cols-1 border border-[rgba(127,224,208,.18)] hover:border-[rgba(127,224,208,.4)] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]'
+      : 'mt-5 grid-cols-1 border border-white/8 hover:border-white/22 md:grid-cols-[minmax(0,1fr)_380px]',
+  ]}
+>
+  <div
+    class:list={[
+      'flex flex-col',
+      project.featured ? 'p-[clamp(28px,3.4vw,46px)]' : 'justify-center p-[clamp(26px,3vw,40px)]',
+    ]}
+  >
+    <div class="mb-4.5 flex flex-wrap items-center gap-3">
+      {
+        project.featured ? (
+          <>
+            <span class="rounded-md border border-[rgba(127,224,208,.4)] px-2.25 py-1.25 font-mono text-[11.5px] tracking-[0.2em] text-teal">
+              {project.badgeTop}
+            </span>
+            <span class="font-mono text-[11.5px] tracking-[0.16em] text-dim">{project.badgeSecondary}</span>
+          </>
+        ) : (
+          <span class="font-mono text-[11.5px] tracking-[0.2em] text-blue">{project.badgeTop}</span>
+        )
+      }
+    </div>
+
+    <h3
+      class:list={[
+        'm-0 font-display font-bold leading-none',
+        project.featured ? 'mb-3.5 text-[clamp(30px,3.6vw,46px)] font-bold' : 'mb-3 text-[clamp(26px,3vw,38px)] font-semibold',
+      ]}
+    >
+      {project.title}
+    </h3>
+
+    <p
+      class:list={[
+        'font-light leading-[1.6] text-balance',
+        project.featured ? 'mb-5.5 max-w-[450px] text-[16.5px] text-[#b3bcc9]' : 'mb-4.5 max-w-[440px] text-[15.5px] text-muted',
+      ]}
+    >
+      {project.description}
+    </p>
+
+    <div class="mb-6.5 flex flex-wrap gap-2">
+      {project.tech.map((tag) => <TechBadge label={tag} />)}
+    </div>
+
+    {
+      (project.ctaHref || project.githubHref) && (
+        <div class="mt-auto flex flex-wrap items-center gap-3.5">
+          {project.ctaHref && (
+            <a
+              href={project.ctaHref}
+              target="_blank"
+              rel="noopener"
+              class="group inline-flex items-center gap-2.25 rounded-[10px] bg-teal px-5 py-3 text-sm font-semibold text-ink no-underline shadow-[0_0_24px_-6px_rgba(127,224,208,.5)] transition-[filter] hover:brightness-110"
+            >
+              {project.ctaLabel}
+              <span class="inline-block text-[16px] transition-transform group-hover:translate-x-0.5">↗</span>
+            </a>
+          )}
+          {project.githubHref && (
+            <a
+              href={project.githubHref}
+              target="_blank"
+              rel="noopener"
+              aria-label={`Voir le code source de ${project.title} sur GitHub`}
+              class="group inline-flex items-center gap-2.25 rounded-[10px] border border-white/16 bg-white/3 px-5 py-3 text-sm font-semibold text-text no-underline transition-colors hover:border-white/35"
+            >
+              GitHub
+              <span class="inline-block text-[16px] transition-transform group-hover:translate-x-0.5">↗</span>
+            </a>
+          )}
+          {project.ctaNote && <span class="font-mono text-[12px] tracking-[0.12em] text-dim">{project.ctaNote}</span>}
+        </div>
+      )
+    }
+  </div>
+
+  <div
+    class:list={[
+      'relative flex min-h-75 items-center justify-center border-t p-7 md:border-t-0 md:border-l',
+      project.featured
+        ? 'border-t-[rgba(127,224,208,.12)] bg-[radial-gradient(circle_at_50%_40%,rgba(127,224,208,.1),transparent_70%)] md:border-l-[rgba(127,224,208,.12)]'
+        : 'border-t-white/6 bg-[radial-gradient(circle_at_50%_40%,rgba(121,174,240,.1),transparent_70%)] md:border-l-white/6',
+    ]}
+  >
+    <ImageSlot
+      id={project.imageSlotId}
+      image={project.image}
+      alt={project.imageAlt}
+      fit={project.imageFit}
+      width={project.imageWidth}
+      height={project.imageHeight}
+      shape={project.imageShape}
+      radius={project.imageRadius}
+      class="drop-shadow-[0_18px_40px_rgba(0,0,0,.45)] transition-transform duration-300 group-hover:scale-[1.02]"
+      fluid
+    />
+  </div>
+</Reveal>
