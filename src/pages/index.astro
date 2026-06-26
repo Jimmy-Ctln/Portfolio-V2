@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BackgroundLayer from '../components/BackgroundLayer.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Hero from '../sections/Hero.astro';
+import ChapterFullstack from '../sections/ChapterFullstack.astro';
+import ChapterStreaming from '../sections/ChapterStreaming.astro';
+import ChapterAirbus from '../sections/ChapterAirbus.astro';
+import Transition from '../sections/Transition.astro';
+import Closing from '../sections/Closing.astro';
+---
+
+<Layout
+  title="Jimmy Catalano — Développeur Fullstack & Concepteur d'Applications"
+  description="Du hangar d'assemblage d'un Airbus A350 aux interfaces que je code aujourd'hui : développeur fullstack, créateur de contenu et ancien mécanicien aéronautique."
+>
+  <BackgroundLayer />
+  <Nav />
+
+  <Hero />
+
+  <main>
+    <ChapterFullstack />
+
+    <Transition line1="CHANGEMENT D'UNIVERS" line2="DU SYSTÈME À LA SCÈNE" accentClass="text-pink" />
+
+    <ChapterStreaming />
+
+    <Transition line1="RETOUR AUX FONDATIONS" line2="DE LA SCÈNE À L'ATELIER" accentClass="text-blue-soft" />
+
+    <ChapterAirbus />
+
+    <Closing />
+  </main>
+
+  <Footer />
+</Layout>
