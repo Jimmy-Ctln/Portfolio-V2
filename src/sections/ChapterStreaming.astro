@@ -1,0 +1,214 @@
+---
+import { Image } from 'astro:assets';
+import Reveal from '../components/Reveal.astro';
+import { streamCards, chatMessages } from '../data/streaming';
+import { streamingExperience, streamingFormation } from '../data/experiences';
+import weefuz from '../assets/images/weefuz.png';
+
+const cardAccent: Record<string, { border: string; bg: string; text: string }> = {
+  pink: { border: 'border-[rgba(224,139,176,.18)]', bg: 'bg-[linear-gradient(160deg,rgba(224,139,176,.04),rgba(255,255,255,.008))]', text: 'text-pink' },
+  purple: { border: 'border-[rgba(180,131,216,.18)]', bg: 'bg-[linear-gradient(160deg,rgba(180,131,216,.04),rgba(255,255,255,.008))]', text: 'text-purple' },
+  deepPink: { border: 'border-[rgba(224,96,127,.18)]', bg: 'bg-[linear-gradient(160deg,rgba(224,96,127,.04),rgba(255,255,255,.008))]', text: 'text-[#e0607f]' },
+};
+---
+
+<section id="ch2" class="relative z-3 mx-auto max-w-[1320px] px-[7vw] pt-[10vh] pb-[9vh]">
+  <div
+    class="pointer-events-none absolute top-[10vh] left-0 size-[520px] rounded-full blur-[38px]"
+    style="background:radial-gradient(circle,rgba(224,139,176,.1),transparent 68%);animation:pf-drift 15s ease-in-out infinite;"
+  >
+  </div>
+  <div
+    class="pointer-events-none absolute top-[42vh] right-[2vw] size-[480px] rounded-full blur-[38px]"
+    style="background:radial-gradient(circle,rgba(180,131,216,.1),transparent 68%);animation:pf-drift 19s ease-in-out infinite reverse;"
+  >
+  </div>
+
+  <Reveal cover={22} class="flex items-start [gap:clamp(12px,3vw,40px)]">
+    <span
+      class="flex-none font-display text-[clamp(48px,15vw,240px)] leading-[0.78] font-bold text-transparent [-webkit-text-stroke:1.4px_rgba(224,139,176,.45)]"
+      >02</span
+    >
+    <div class="pt-1.5">
+      <div class="mb-3 font-mono text-xs tracking-[0.3em] text-pink">L'EXPRESSION</div>
+      <h2 class="m-0 font-display text-[clamp(34px,5.2vw,72px)] leading-[0.98] font-semibold tracking-[-0.01em]">
+        Créateur<br />de contenu
+      </h2>
+    </div>
+  </Reveal>
+
+  <Reveal as="p" cover={24} class="mt-10 max-w-[710px] text-[clamp(18px,1.8vw,22px)] leading-[1.62] font-light text-[#cdbcce] text-pretty">
+    Avant le code, il y a eu la scène. Cinq ans à créer, streamer, monter, animer — à faire vivre une communauté
+    autour du jeu et de l'e-sport. C'est là que j'ai appris à raconter, à fédérer et à livrer du contenu, semaine
+    après semaine.
+  </Reveal>
+
+  <!-- stream mock -->
+  <Reveal
+    cover={26}
+    class="mt-15.5 grid grid-cols-1 overflow-hidden rounded-[20px] border border-[rgba(224,139,176,.24)] bg-[rgba(16,11,20,.5)] shadow-[0_50px_130px_-60px_rgba(180,131,216,.45)] backdrop-blur-md md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]"
+  >
+    <div class="relative min-h-70 bg-[radial-gradient(circle_at_50%_50%,rgba(180,131,216,.07),transparent_72%)] md:min-h-90">
+      <video
+        id="pf-stream-video"
+        class="absolute inset-0 h-full w-full object-cover"
+        muted
+        loop
+        playsinline
+        preload="none"
+        aria-label="Extrait du setup de live streaming de WeeFuZ"
+        data-src="/video/stream.mp4"
+      >
+      </video>
+      <div class="absolute top-4.5 left-4.5 flex items-center gap-2.25 rounded-[11px] border border-[rgba(224,139,176,.32)] bg-[rgba(16,11,20,.7)] px-3.5 py-2 backdrop-blur-md">
+        <span class="size-2 rounded-full bg-[#e0607f] shadow-[0_0_10px_#e0607f] [animation:pf-pulse_1.4s_infinite]"></span>
+        <span class="font-mono text-[11.5px] tracking-[0.18em] text-white">LIVE</span>
+      </div>
+      <div class="absolute top-4.5 right-4.5 flex items-center gap-1.75 rounded-[11px] border border-white/12 bg-[rgba(16,11,20,.7)] px-3.25 py-2 font-mono text-[12px] text-[#e8a8c6] backdrop-blur-md">
+        ◉ 150
+      </div>
+      <a
+        href="https://twitch.tv/weefuz_"
+        target="_blank"
+        rel="noopener"
+        class="absolute bottom-4.5 left-4.5 flex items-center gap-3 rounded-[11px] bg-[rgba(16,11,20,.7)] px-3 py-2 no-underline backdrop-blur-md transition-colors hover:bg-[rgba(16,11,20,.88)]"
+      >
+        <Image src={weefuz} alt="" width={44} height={44} class="size-11 flex-none rounded-full object-cover shadow-[0_0_22px_rgba(224,139,176,.5)]" />
+        <div>
+          <div class="font-display text-base font-semibold text-white">WeeFuZ</div>
+          <div class="font-mono text-[11.5px] tracking-[0.06em] text-[#e8a8c6]">twitch.tv/weefuz_</div>
+        </div>
+      </a>
+      <div
+        class="absolute bottom-4.5 right-4.5 flex items-center gap-2.75 rounded-[13px] bg-[linear-gradient(135deg,rgba(180,131,216,.92),rgba(224,139,176,.88))] px-4 py-2.75 shadow-[0_14px_44px_-12px_rgba(224,139,176,.55)] [animation:pf-toast_7.5s_ease-in-out_infinite]"
+      >
+        <span class="text-[18px]">✦</span>
+        <div>
+          <div class="font-display text-[13.5px] font-bold text-white">Nouveau sub&nbsp;!</div>
+          <div class="font-mono text-[11px] text-white/85">merci pour le soutien</div>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-col border-t border-[rgba(224,139,176,.16)] bg-[rgba(20,12,24,.4)] p-4.5 md:border-t-0 md:border-l">
+      <div class="mb-3 flex items-center justify-between gap-2 border-b border-[rgba(224,139,176,.14)] pb-3 font-mono text-[11.5px] tracking-[0.16em] text-pink">
+        CHAT — EN DIRECT
+        <a href="https://twitch.tv/weefuz_" target="_blank" rel="noopener" class="text-dim no-underline hover:text-pink">
+          twitch.tv/weefuz_ ↗
+        </a>
+      </div>
+      <div id="pf-chat" class="relative flex h-[235px] flex-col justify-end gap-2.75 overflow-hidden text-[14px] leading-[1.45]">
+        {
+          chatMessages.slice(0, 7).map((msg) => (
+            <div class="pf-chat-msg flex items-baseline gap-1.75">
+              <span class="text-[13.5px] font-semibold" style={`color:${msg.color}`}>
+                {msg.author}
+              </span>
+              <span class="text-[#d2d6df]">{msg.message}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </Reveal>
+
+  <!-- cards -->
+  <div class="mt-22.5 grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-4.5">
+    {
+      streamCards.map((card, i) => {
+        const accent = cardAccent[card.accent];
+        return (
+          <Reveal cover={24 + i * 4} class:list={['rounded-2xl border p-7 transition-transform duration-300 hover:-translate-y-1', accent.border, accent.bg]}>
+            <div class:list={['mb-3.5 font-mono text-[11.5px] tracking-[0.2em]', accent.text]}>{card.label}</div>
+            <h3 class="m-0 mb-2.5 font-display text-[23px] font-semibold">{card.title}</h3>
+            <p class="m-0 text-sm leading-[1.6] font-light text-[#b7a6bd]">{card.description}</p>
+          </Reveal>
+        );
+      })
+    }
+  </div>
+
+  <!-- experience streaming -->
+  <div class="mt-10 grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4.5">
+    <Reveal cover={26} class="rounded-2xl border border-white/8 bg-white/1.5 p-7.5 backdrop-blur-[3px] transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-white/20">
+      <div class="mb-2 flex flex-wrap items-baseline justify-between gap-1.5">
+        <span class="font-mono text-[12px] tracking-[0.16em] text-pink">{streamingExperience.badge}</span>
+        <span class="font-mono text-[12px] text-dim">{streamingExperience.period}</span>
+      </div>
+      <h3 class="m-0 mb-3.5 font-display text-[23px] font-semibold">{streamingExperience.title}</h3>
+      <p class="m-0 text-sm leading-[1.6] font-light text-muted">{streamingExperience.description}</p>
+    </Reveal>
+    <Reveal cover={29} class="rounded-2xl border border-white/8 bg-white/1.5 p-7.5 backdrop-blur-[3px] transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-white/20">
+      <div class="mb-2 flex flex-wrap items-baseline justify-between gap-1.5">
+        <span class="font-mono text-[12px] tracking-[0.16em] text-purple">{streamingFormation.badge}</span>
+        <span class="font-mono text-[12px] text-dim">{streamingFormation.period}</span>
+      </div>
+      <h3 class="m-0 mb-1.5 font-display text-[23px] font-semibold">{streamingFormation.title}</h3>
+      <div class="text-sm font-light text-muted">{streamingFormation.org}</div>
+    </Reveal>
+  </div>
+</section>
+
+<script define:vars={{ chatMessages }}>
+  const video = document.getElementById('pf-stream-video');
+  if (video) {
+    const src = video.dataset.src;
+    const videoObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            if (src && !video.src) video.src = src;
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        }
+      },
+      { threshold: 0.25 },
+    );
+    videoObserver.observe(video);
+  }
+
+  const chat = document.getElementById('pf-chat');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (chat && !reduceMotion) {
+    const MAX_MESSAGES = 7;
+    let i = 7;
+    let timer = 0;
+
+    const spawn = () => {
+      const msg = chatMessages[i % chatMessages.length];
+      i++;
+      const row = document.createElement('div');
+      row.className = 'pf-chat-msg flex items-baseline gap-1.75';
+      row.style.animation = 'pf-rise 0.5s ease-out both';
+
+      const author = document.createElement('span');
+      author.className = 'text-[13.5px] font-semibold';
+      author.style.color = msg.color;
+      author.textContent = msg.author;
+
+      const text = document.createElement('span');
+      text.className = 'text-[#d2d6df]';
+      text.textContent = msg.message;
+
+      row.append(author, text);
+      chat.appendChild(row);
+      while (chat.children.length > MAX_MESSAGES) chat.removeChild(chat.firstElementChild);
+    };
+
+    const chatObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && !timer) {
+            timer = window.setInterval(spawn, 2100);
+          } else if (!entry.isIntersecting && timer) {
+            window.clearInterval(timer);
+            timer = 0;
+          }
+        }
+      },
+      { threshold: 0.2 },
+    );
+    chatObserver.observe(chat);
+  }
+</script>
