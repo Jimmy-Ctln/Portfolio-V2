@@ -1,0 +1,28 @@
+---
+import { socialLinks } from '../data/social';
+---
+
+<footer class="relative z-3 mx-auto max-w-[1320px] px-[7vw] py-8">
+  <div class="flex flex-col items-center gap-5 border-t border-white/6 pt-7 text-center sm:flex-row sm:justify-between sm:text-left">
+    <div class="font-display text-base font-semibold text-[#cfd6e2]">Jimmy Catalano</div>
+
+    <nav aria-label="Réseaux" class="flex flex-wrap items-center justify-center gap-4.5">
+      {
+        socialLinks.map((link) => (
+          <a
+            href={link.href}
+            target="_blank"
+            rel="noopener"
+            class="font-mono text-[12px] tracking-[0.1em] text-dim no-underline transition-colors hover:text-teal"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="font-mono text-[12px] tracking-[0.14em] text-dim">
+      DÉVELOPPEUR FULLSTACK · CONCEPTEUR D'APPLICATIONS — 2026
+    </div>
+  </div>
+</footer>
