@@ -1,0 +1,20 @@
+---
+interface Props {
+  /** "cover X%" end of the animation range */
+  cover?: number;
+  /** "entry X%" start of the animation range */
+  entry?: number;
+  /** use the fade-in variant instead of rise */
+  fade?: boolean;
+  as?: keyof HTMLElementTagNameMap;
+  class?: string;
+}
+
+const { cover = 24, entry = 0, fade = false, as = 'div', class: className } = Astro.props;
+const Tag = as;
+const animationStyle = `animation:${fade ? 'pf-fade' : 'pf-rise'} both linear;animation-timeline:view();animation-range:entry ${entry}% cover ${cover}%;`;
+---
+
+<Tag class={className} style={animationStyle}>
+  <slot />
+</Tag>

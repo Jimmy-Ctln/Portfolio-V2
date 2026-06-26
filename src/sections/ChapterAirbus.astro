@@ -1,0 +1,117 @@
+---
+import Reveal from '../components/Reveal.astro';
+import { blueprintTitle, blueprintDoc, blueprintFields } from '../data/blueprint';
+import { airbusExperience, airbusFormation } from '../data/experiences';
+---
+
+<section id="ch3" class="relative z-3 mx-auto max-w-[1320px] px-[7vw] pt-[10vh] pb-[9vh]">
+  <div
+    class="pointer-events-none absolute top-[8vh] left-[6vw] size-[520px] rounded-full blur-[36px]"
+    style="background:radial-gradient(circle,rgba(143,180,212,.09),transparent 70%);animation:pf-drift 20s ease-in-out infinite;"
+  >
+  </div>
+
+  <Reveal cover={22} class="flex items-start [gap:clamp(12px,3vw,40px)]">
+    <span
+      class="flex-none font-display text-[clamp(48px,15vw,240px)] leading-[0.78] font-bold text-transparent [-webkit-text-stroke:1.4px_rgba(143,180,212,.5)]"
+      >03</span
+    >
+    <div class="pt-1.5">
+      <div class="mb-3 font-mono text-xs tracking-[0.3em] text-blue-soft">L'ORIGINE</div>
+      <h2 class="m-0 font-display text-[clamp(34px,5.2vw,72px)] leading-[0.98] font-semibold tracking-[-0.01em]">
+        Mécanicien<br />aéronautique
+      </h2>
+    </div>
+  </Reveal>
+
+  <Reveal as="p" cover={24} class="mt-10 max-w-[710px] text-[clamp(18px,1.8vw,22px)] leading-[1.62] font-light text-[#b6c2cf] text-pretty">
+    Tout a commencé ici, sur la ligne d'assemblage d'un Airbus A350. Un environnement où l'erreur n'est pas une
+    option, où chaque geste est documenté, vérifié, tracé. La précision et la sécurité que j'y ai apprises, je
+    les emporte aujourd'hui dans chaque ligne de code.
+  </Reveal>
+
+  <!-- blueprint -->
+  <Reveal
+    cover={26}
+    class="mt-15 overflow-hidden rounded-[18px] border border-[rgba(143,180,212,.22)] bg-[rgba(11,16,24,.5)] backdrop-blur-[10px]"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(143,180,212,.13)] px-5 py-3.5">
+      <span class="font-mono text-[12px] font-semibold tracking-[0.18em] text-blue-soft">{blueprintTitle}</span>
+      <span class="font-mono text-[11.5px] tracking-[0.12em] text-[#5d6573]">{blueprintDoc}</span>
+    </div>
+    <div class="relative overflow-x-auto p-6.5">
+      <svg viewBox="0 0 960 320" class="block h-auto w-full min-w-[760px]" fill="none" role="img" aria-label="Schéma technique du système carburant de l'Airbus A350, poste 30">
+        <rect
+          x="40"
+          y="40"
+          width="880"
+          height="240"
+          stroke="rgba(143,180,212,.12)"
+          stroke-width="1"
+          stroke-dasharray="4 6"
+          style="animation:pf-dash 6s linear infinite;"></rect>
+        <path d="M70 230 L300 230 L300 110 L520 110 L520 200 L760 200 L760 90 L900 90" stroke="#8fb4d4" stroke-width="1.8"
+        ></path>
+        <path
+          d="M120 230 L120 280"
+          stroke="rgba(143,180,212,.45)"
+          stroke-width="1.3"
+          stroke-dasharray="5 7"
+          style="animation:pf-dash 4s linear infinite;"></path>
+        <path
+          d="M520 110 L520 60 L660 60"
+          stroke="rgba(143,180,212,.45)"
+          stroke-width="1.3"
+          stroke-dasharray="5 7"
+          style="animation:pf-dash 4s linear infinite;"></path>
+        <circle cx="300" cy="230" r="8" stroke="#a9cfe4" stroke-width="1.8" fill="rgba(143,180,212,.1)"></circle>
+        <circle cx="520" cy="110" r="8" stroke="#a9cfe4" stroke-width="1.8" fill="rgba(143,180,212,.1)"></circle>
+        <circle cx="760" cy="200" r="8" stroke="#a9cfe4" stroke-width="1.8" fill="rgba(143,180,212,.1)"></circle>
+        <rect x="60" y="200" width="50" height="60" stroke="#8fb4d4" stroke-width="1.4" fill="rgba(143,180,212,.05)"></rect>
+        <rect x="860" y="60" width="50" height="60" stroke="#8fb4d4" stroke-width="1.4" fill="rgba(143,180,212,.05)"></rect>
+        <text x="62" y="192" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1" style="fill:#7b8696;">RÉSERVOIR L</text>
+        <text x="820" y="52" font-family="JetBrains Mono, monospace" font-size="11" style="fill:#7b8696;">PURGE</text>
+        <text x="278" y="262" font-family="JetBrains Mono, monospace" font-size="11" style="fill:#7b8696;">POMPE 01</text>
+        <text x="498" y="142" font-family="JetBrains Mono, monospace" font-size="11" style="fill:#7b8696;">VANNE</text>
+        <text x="738" y="232" font-family="JetBrains Mono, monospace" font-size="11" style="fill:#7b8696;">CAPTEUR</text>
+      </svg>
+    </div>
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] border-t border-[rgba(143,180,212,.13)]">
+      {
+        blueprintFields.map((field, i) => (
+          <div class:list={['p-4.5 px-5', i < blueprintFields.length - 1 && 'border-r border-[rgba(143,180,212,.09)]']}>
+            <div class="mb-1.5 font-mono text-[11px] tracking-[0.14em] text-[#5d6573]">{field.label}</div>
+            <div class="font-display font-semibold text-[#cfdce8]">{field.value}</div>
+          </div>
+        ))
+      }
+    </div>
+  </Reveal>
+
+  <!-- exp / formation airbus -->
+  <div class="mt-10 grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4.5">
+    <Reveal
+      cover={26}
+      class="rounded-2xl border border-[rgba(143,180,212,.18)] bg-[linear-gradient(160deg,rgba(143,180,212,.04),rgba(255,255,255,.008))] p-7.5 backdrop-blur-[3px] transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-[rgba(143,180,212,.34)]"
+    >
+      <div class="mb-2 flex flex-wrap items-baseline justify-between gap-1.5">
+        <span class="font-mono text-[12px] tracking-[0.16em] text-blue-soft">{airbusExperience.badge}</span>
+        <span class="font-mono text-[12px] text-dim">{airbusExperience.period}</span>
+      </div>
+      <h3 class="mb-1 font-display text-2xl font-semibold">{airbusExperience.title}</h3>
+      <div class="mb-4 text-sm font-medium text-blue-soft">{airbusExperience.org}</div>
+      <ul class="m-0 list-disc pl-4.5 text-sm leading-[1.65] font-light text-muted">
+        {airbusExperience.bullets?.map((bullet) => <li>{bullet}</li>)}
+      </ul>
+    </Reveal>
+    <Reveal cover={29} class="rounded-2xl border border-white/8 bg-white/1.5 p-7.5 backdrop-blur-[3px] transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-white/20">
+      <div class="mb-2 flex flex-wrap items-baseline justify-between gap-1.5">
+        <span class="font-mono text-[12px] tracking-[0.16em] text-[#a9bccd]">{airbusFormation.badge}</span>
+        <span class="font-mono text-[12px] text-dim">{airbusFormation.period}</span>
+      </div>
+      <h3 class="mb-1.5 font-display text-[23px] font-semibold">{airbusFormation.title}</h3>
+      <div class="text-sm font-light text-muted">{airbusFormation.org}</div>
+      <p class="mt-4 mb-0 text-[14.5px] leading-[1.6] font-light text-muted">{airbusFormation.description}</p>
+    </Reveal>
+  </div>
+</section>

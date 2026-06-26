@@ -1,0 +1,152 @@
+---
+---
+<div
+  id="pf-bg"
+  class="fixed inset-0 z-0"
+  style="background:radial-gradient(135% 105% at 50% 0%,#0c1226 0%,#06070f 52%,#03040a 100%);animation:pf-bg both linear;animation-timeline:scroll(root);"
+>
+</div>
+<canvas id="pf-stars" class="fixed inset-0 z-[1] block h-full w-full pointer-events-none" aria-hidden="true"></canvas>
+<div
+  class="fixed inset-0 z-[2] pointer-events-none"
+  style="background:radial-gradient(120% 90% at 50% 42%,transparent 55%,rgba(2,3,8,.55) 100%);"
+>
+</div>
+<div
+  class="fixed top-0 left-0 z-60 h-[1.5px] w-full origin-left"
+  style="background:linear-gradient(90deg,#6ea8e6,#7fe0d0,#c79be0,#8fb4d4);animation:pf-prog both linear;animation-timeline:scroll(root);"
+>
+</div>
+
+<script>
+  const canvas = document.getElementById('pf-stars') as HTMLCanvasElement | null;
+  if (canvas && canvas.getContext) {
+    const ctx = canvas.getContext('2d')!;
+    let W = 1,
+      H = 1,
+      DPR = 1;
+    let stars: Array<{ x: number; y: number; z: number; r: number; tw: number; tws: number; hue: string; base: number }> = [];
+    let parts: Array<{ x: number; y: number; r: number; vx: number; vy: number; hue: string; ph: number }> = [];
+    const STAR_HUES = ['255,255,255', '190,215,255', '255,228,205', '190,255,238', '220,200,255'];
+    const PART_HUES = ['120,224,205', '200,150,230', '150,180,240', '224,150,185'];
+
+    const build = () => {
+      const area = W * H;
+      const n = Math.min(520, Math.round(area / 3600));
+      stars = [];
+      for (let i = 0; i < n; i++) {
+        const z = Math.random();
+        stars.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          z,
+          r: z * 1.6 + 0.35,
+          tw: Math.random() * 6.283,
+          tws: 0.5 + Math.random() * 1.6,
+          hue: STAR_HUES[(Math.random() * STAR_HUES.length) | 0],
+          base: 0.28 + z * 0.62,
+        });
+      }
+      const pn = Math.min(34, Math.round(area / 50000));
+      parts = [];
+      for (let i = 0; i < pn; i++) {
+        parts.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: 1.6 + Math.random() * 2.6,
+          vx: (Math.random() - 0.5) * 0.1,
+          vy: (Math.random() - 0.5) * 0.1,
+          hue: PART_HUES[i % PART_HUES.length],
+          ph: Math.random() * 6.283,
+        });
+      }
+    };
+
+    const resize = () => {
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = canvas.clientWidth || window.innerWidth;
+      H = canvas.clientHeight || window.innerHeight;
+      canvas.width = Math.round(W * DPR);
+      canvas.height = Math.round(H * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      build();
+    };
+
+    let mx = 0,
+      my = 0,
+      tmx = 0,
+      tmy = 0,
+      scrollY = 0;
+    window.addEventListener(
+      'mousemove',
+      (e) => {
+        tmx = e.clientX / window.innerWidth - 0.5;
+        tmy = e.clientY / window.innerHeight - 0.5;
+      },
+      { passive: true },
+    );
+    window.addEventListener(
+      'scroll',
+      () => {
+        scrollY = window.scrollY || window.pageYOffset || 0;
+      },
+      { passive: true },
+    );
+
+    const wrap = (v: number, m: number) => {
+      v %= m;
+      return v < 0 ? v + m : v;
+    };
+
+    let t = 0,
+      raf = 0;
+    const frame = () => {
+      t += 0.016;
+      mx += (tmx - mx) * 0.045;
+      my += (tmy - my) * 0.045;
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        const ox = mx * 46 * s.z + scrollY * 0.035 * s.z;
+        const oy = my * 46 * s.z + t * 5 * s.z;
+        const x = wrap(s.x - ox, W);
+        const y = wrap(s.y - oy, H);
+        const tw = 0.5 + 0.5 * Math.sin(t * s.tws + s.tw);
+        const a = s.base * (0.5 + 0.5 * tw);
+        ctx.beginPath();
+        ctx.arc(x, y, s.r, 0, 6.283);
+        ctx.fillStyle = 'rgba(' + s.hue + ',' + a.toFixed(3) + ')';
+        ctx.fill();
+        if (s.r > 1.05) {
+          ctx.beginPath();
+          ctx.arc(x, y, s.r * 3.4, 0, 6.283);
+          ctx.fillStyle = 'rgba(' + s.hue + ',' + (a * 0.1).toFixed(3) + ')';
+          ctx.fill();
+        }
+      }
+      for (let i = 0; i < parts.length; i++) {
+        const p = parts[i];
+        p.x = wrap(p.x + p.vx, W);
+        p.y = wrap(p.y + p.vy, H);
+        const a = 0.16 + 0.13 * Math.sin(t * 0.8 + p.ph);
+        const px = p.x - mx * 64,
+          py = p.y - my * 64;
+        const rad = p.r * 6;
+        const g = ctx.createRadialGradient(px, py, 0, px, py, rad);
+        g.addColorStop(0, 'rgba(' + p.hue + ',' + a.toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(' + p.hue + ',0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(px, py, rad, 0, 6.283);
+        ctx.fill();
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      raf = requestAnimationFrame(frame);
+    };
+
+    resize();
+    window.addEventListener('resize', resize);
+    frame();
+  }
+</script>

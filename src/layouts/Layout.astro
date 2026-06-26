@@ -1,0 +1,90 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const siteOrigin = Astro.site ?? new URL('https://jimmycatalano.dev');
+const canonicalURL = new URL(Astro.url.pathname, siteOrigin);
+const ogImage = new URL('/og-image.png', siteOrigin);
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Jimmy Catalano',
+  jobTitle: "Développeur Fullstack · Concepteur d'Applications",
+  description:
+    "Du hangar d'assemblage d'un Airbus A350 aux interfaces que je code aujourd'hui, mon parcours suit une seule ligne : comprendre comment les choses tiennent debout — et les construire mieux.",
+  url: canonicalURL.toString(),
+  sameAs: [
+    'https://github.com/Jimmy-Ctln?tab=repositories',
+    'https://www.linkedin.com/in/jimmycatalano/',
+    'https://twitch.tv/weefuz_',
+  ],
+  knowsAbout: [
+    'React',
+    'React Native',
+    'Vue.js',
+    'TypeScript',
+    'Node.js',
+    'NestJS',
+    'Python',
+    'PostgreSQL',
+    'MongoDB',
+  ],
+  alumniOf: [
+    {
+      '@type': 'CollegeOrUniversity',
+      name: "École O'clock",
+    },
+    {
+      '@type': 'CollegeOrUniversity',
+      name: 'OpenClassrooms',
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="fr_FR" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalURL} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@300;400;500;600&display=swap"
+    />
+
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(personSchema)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

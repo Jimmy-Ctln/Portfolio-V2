@@ -1,0 +1,104 @@
+---
+import Reveal from '../components/Reveal.astro';
+import ImageSlot from '../components/ImageSlot.astro';
+import { socialLinks } from '../data/social';
+import portrait from '../assets/images/photo.png';
+
+const linkClass: Record<string, string> = {
+  default:
+    'border border-white/13 bg-white/2 text-text hover:border-white/38',
+  blue: 'border border-[rgba(121,174,240,.4)] bg-[rgba(121,174,240,.08)] text-text hover:bg-[rgba(121,174,240,.2)]',
+  pink: 'border border-[rgba(224,139,176,.32)] bg-[rgba(224,139,176,.06)] text-text hover:bg-[rgba(224,139,176,.16)]',
+  primary: 'bg-teal text-ink shadow-[0_0_24px_-6px_rgba(127,224,208,.5)] hover:brightness-107',
+};
+const arrowClass: Record<string, string> = {
+  default: 'text-dim',
+  blue: 'text-blue',
+  pink: 'text-pink',
+  primary: '',
+};
+
+const featuredLinks = socialLinks.filter((link) => link.featured);
+const email = 'jimmy.catalanoperso@gmail.com';
+const linkedinHref = socialLinks.find((link) => link.label === 'LinkedIn')?.href ?? 'https://www.linkedin.com/in/jimmycatalano/';
+const githubHref = socialLinks.find((link) => link.label === 'GitHub')?.href ?? 'https://github.com/Jimmy-Ctln';
+---
+
+<section class="relative z-3 mx-auto max-w-[1320px] px-[7vw] pt-[14vh] pb-[8vh]">
+  <Reveal cover={26} class="mx-auto max-w-[780px] text-center">
+    <div class="mb-6 font-mono text-xs tracking-[0.3em] text-blue-soft">// LA SUITE</div>
+    <h2 class="m-0 bg-[linear-gradient(112deg,#79aef0,#7fe0d0_50%,#c79be0)] bg-clip-text text-[clamp(34px,5.5vw,68px)] font-bold leading-[1.04] font-display text-transparent">
+      Trois mondes,<br />une même obsession&nbsp;: bien construire.
+    </h2>
+    <p class="mx-auto mt-7 max-w-[600px] text-[clamp(17px,1.6vw,20px)] leading-[1.6] font-light text-[#aeb6c4] text-pretty">
+      De la mécanique à la scène, de la scène au code — le fil n'a jamais changé. Et la prochaine ligne s'écrit
+      maintenant.
+    </p>
+  </Reveal>
+
+  <Reveal cover={30} class="mx-auto mt-13.5 flex flex-wrap items-center justify-center gap-3.5">
+    <ImageSlot
+      id="pf-portrait"
+      image={portrait}
+      alt="Photo de portrait de Jimmy Catalano"
+      width={88}
+      height={88}
+      shape="circle"
+      class="flex-none"
+    />
+    {
+      featuredLinks.map((link) => (
+        <a
+          href={link.href}
+          target="_blank"
+          rel="noopener"
+          class:list={[
+            'group inline-flex items-center gap-2.5 rounded-[11px] px-6.5 py-4 text-[16.5px] font-semibold no-underline backdrop-blur-[3px] transition-colors',
+            linkClass[link.variant],
+          ]}
+        >
+          {link.label}
+          <span class:list={['inline-block transition-transform group-hover:translate-x-0.5', arrowClass[link.variant]]}>↗</span>
+        </a>
+      ))
+    }
+  </Reveal>
+
+  <!-- contact -->
+  <Reveal
+    cover={32}
+    class="mx-auto mt-24 max-w-[820px] rounded-2xl border border-[rgba(127,224,208,.18)] bg-[linear-gradient(160deg,rgba(127,224,208,.05),rgba(255,255,255,.01))] p-[clamp(28px,4vw,52px)] text-center backdrop-blur-[3px] transition-colors hover:border-[rgba(127,224,208,.32)]"
+  >
+    <div class="mb-4 font-mono text-xs tracking-[0.3em] text-teal">// CONTACT</div>
+    <h2 class="m-0 font-display text-[clamp(26px,3.4vw,38px)] font-semibold">Me contacter&nbsp;?</h2>
+    <p class="mx-auto mt-4 max-w-[520px] text-[16px] leading-[1.6] font-light text-muted text-pretty">
+      Le plus simple reste un message sur LinkedIn ou un mail directement.
+    </p>
+    <div class="mt-7 flex flex-wrap items-center justify-center gap-3.5">
+      <a
+        href={linkedinHref}
+        target="_blank"
+        rel="noopener"
+        class="group inline-flex items-center gap-2.5 rounded-[11px] border border-[rgba(121,174,240,.4)] bg-[rgba(121,174,240,.08)] px-6 py-3.5 text-[15.5px] font-semibold text-text no-underline transition-colors hover:bg-[rgba(121,174,240,.2)]"
+      >
+        Me contacter sur LinkedIn
+        <span class="inline-block text-blue transition-transform group-hover:translate-x-0.5">↗</span>
+      </a>
+      <a
+        href={githubHref}
+        target="_blank"
+        rel="noopener"
+        class="group inline-flex items-center gap-2.5 rounded-[11px] border border-white/16 bg-white/3 px-6 py-3.5 text-[15.5px] font-semibold text-text no-underline transition-colors hover:border-white/35"
+      >
+        Voir mon GitHub
+        <span class="inline-block transition-transform group-hover:translate-x-0.5">↗</span>
+      </a>
+      <a
+        href={`mailto:${email}`}
+        class="inline-flex items-center gap-2.5 rounded-[11px] bg-teal px-6 py-3.5 text-[15.5px] font-semibold text-ink no-underline shadow-[0_0_24px_-6px_rgba(127,224,208,.5)] transition-[filter] hover:brightness-107"
+      >
+        {email}
+      </a>
+    </div>
+  </Reveal>
+</section>

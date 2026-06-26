@@ -1,0 +1,106 @@
+---
+import Reveal from '../components/Reveal.astro';
+import ImageSlot from '../components/ImageSlot.astro';
+import { socialLinks } from '../data/social';
+import portrait from '../assets/images/photo.png';
+
+const mainLinks = socialLinks.filter((link) => link.featured);
+const linkClass: Record<string, string> = {
+  default: 'border border-white/13 bg-white/2 text-text hover:border-white/38',
+  blue: 'border border-[rgba(121,174,240,.4)] bg-[rgba(121,174,240,.08)] text-text hover:bg-[rgba(121,174,240,.2)]',
+  pink: 'border border-[rgba(224,139,176,.32)] bg-[rgba(224,139,176,.06)] text-text hover:bg-[rgba(224,139,176,.16)]',
+  primary: 'bg-teal text-ink shadow-[0_0_24px_-6px_rgba(127,224,208,.5)] hover:brightness-107',
+};
+---
+
+<header
+  class="relative z-3 mx-auto flex min-h-screen max-w-[1320px] flex-col justify-center gap-14 px-[7vw] py-[14vh] md:flex-row md:items-center md:justify-between md:gap-10"
+>
+  <div
+    class="pointer-events-none absolute top-[12vh] right-[2vw] size-[560px] rounded-full blur-[34px] md:right-[6vw]"
+    style="background:radial-gradient(circle,rgba(127,224,208,.14),rgba(110,168,230,.08) 45%,transparent 70%);animation:pf-drift 16s ease-in-out infinite;"
+  >
+  </div>
+
+  <div class="max-w-[650px] md:max-w-[420px] lg:max-w-[580px]">
+    <Reveal cover={14} class="mb-8 flex items-center gap-3.5 font-mono text-xs tracking-[0.3em] text-blue-soft">
+      <span class="inline-block h-px w-9 bg-blue-soft"></span>
+      DÉVELOPPEUR FULLSTACK · CONCEPTEUR D'APPLICATIONS
+    </Reveal>
+
+    <Reveal
+      as="h1"
+      cover={16}
+      class="m-0 bg-[linear-gradient(112deg,#79aef0_0%,#7fe0d0_50%,#c79be0_100%)] bg-clip-text font-display text-[clamp(54px,10vw,150px)] leading-[0.9] font-bold tracking-[-0.015em] text-transparent md:text-[clamp(44px,6.5vw,108px)]"
+    >
+      Jimmy<br />Catalano
+    </Reveal>
+
+    <Reveal
+      as="p"
+      cover={18}
+      class="mt-8.5 max-w-[650px] text-[clamp(18px,2vw,23px)] leading-[1.6] font-light text-[#aeb6c4] text-pretty"
+    >
+      Du hangar d'assemblage d'un Airbus A350 aux interfaces que je code aujourd'hui, mon parcours suit une seule
+      ligne&nbsp;: comprendre comment les choses tiennent debout — et les construire mieux.
+    </Reveal>
+
+    <Reveal cover={19} class="mt-7 flex flex-wrap items-center gap-3.5">
+      {
+        mainLinks.map((link) => (
+          <a
+            href={link.href}
+            target="_blank"
+            rel="noopener"
+            class:list={[
+              'group inline-flex items-center gap-2.5 rounded-[11px] px-5.5 py-3 text-[15.5px] font-semibold no-underline backdrop-blur-[3px] transition-colors',
+              linkClass[link.variant],
+            ]}
+          >
+            {link.label}
+            <span class="inline-block transition-transform group-hover:translate-x-0.5">↗</span>
+          </a>
+        ))
+      }
+    </Reveal>
+
+    <Reveal cover={20} class="mt-9 grid grid-cols-1 gap-3.5 sm:flex sm:flex-wrap sm:gap-4.5">
+      <div class="rounded-xl border border-[rgba(127,224,208,.22)] bg-[rgba(127,224,208,.02)] p-4 px-5 backdrop-blur-[3px] transition-colors hover:border-[rgba(127,224,208,.4)] sm:min-w-[204px]">
+        <div class="mb-2 font-mono text-[11.5px] tracking-[0.2em] text-teal">01 · LE PRÉSENT</div>
+        <div class="text-[16px] font-medium">Développeur Fullstack</div>
+      </div>
+      <div class="rounded-xl border border-[rgba(224,139,176,.22)] bg-[rgba(224,139,176,.02)] p-4 px-5 backdrop-blur-[3px] transition-colors hover:border-[rgba(224,139,176,.4)] sm:min-w-[204px]">
+        <div class="mb-2 font-mono text-[11.5px] tracking-[0.2em] text-pink">02 · L'EXPRESSION</div>
+        <div class="text-[16px] font-medium">Créateur de contenu</div>
+      </div>
+      <div class="rounded-xl border border-[rgba(143,180,212,.22)] bg-[rgba(143,180,212,.02)] p-4 px-5 backdrop-blur-[3px] transition-colors hover:border-[rgba(143,180,212,.4)] sm:min-w-[204px]">
+        <div class="mb-2 font-mono text-[11.5px] tracking-[0.2em] text-blue-soft">03 · L'ORIGINE</div>
+        <div class="text-[16px] font-medium">Mécanicien aéronautique</div>
+      </div>
+    </Reveal>
+  </div>
+
+  <Reveal cover={22} class="relative mx-auto min-w-0 shrink md:mx-0 md:w-[clamp(240px,30vw,400px)]">
+    <div
+      class="pointer-events-none absolute inset-0 -z-10 scale-125 rounded-full blur-[44px]"
+      style="background:radial-gradient(circle,rgba(127,224,208,.18),rgba(199,155,224,.1) 55%,transparent 75%);"
+    >
+    </div>
+    <ImageSlot
+      id="pf-hero-portrait"
+      image={portrait}
+      alt="Photo de portrait de Jimmy Catalano"
+      width={400}
+      height={400}
+      shape="rounded"
+      radius={24}
+      class="border border-white/10 shadow-[0_35px_85px_-25px_rgba(0,0,0,.65)] [animation:pf-float_7s_ease-in-out_infinite]"
+      fluid
+    />
+  </Reveal>
+
+  <div class="absolute bottom-9 left-[7vw] flex items-center gap-3.25 font-mono text-[12px] tracking-[0.22em] text-dim">
+    <span class="inline-block [animation:pf-bob_1.8s_ease-in-out_infinite]">↓</span>
+    DÉFILER POUR EXPLORER
+  </div>
+</header>

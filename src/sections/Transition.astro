@@ -1,0 +1,24 @@
+---
+import Reveal from './../components/Reveal.astro';
+
+interface Props {
+  line1: string;
+  line2: string;
+  accentClass: string;
+}
+const { line1, line2, accentClass } = Astro.props;
+---
+
+<Reveal
+  fade
+  entry={10}
+  cover={40}
+  as="div"
+  class="relative z-3 flex h-[30vh] items-center justify-center"
+>
+  <div class="text-center font-mono text-[12px] leading-[2] tracking-[0.3em] text-dim">
+    ↓<br /><br />
+    {line1}<br />
+    <span class={accentClass}>{line2}</span>
+  </div>
+</Reveal>

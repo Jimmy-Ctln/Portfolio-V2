@@ -1,0 +1,52 @@
+---
+import { chapters } from '../data/chapters';
+
+const dotColor: Record<string, string> = {
+  teal: '#7fe0d0',
+  pink: '#e08bb0',
+  blue: '#8fb4d4',
+};
+---
+
+<nav
+  aria-label="Navigation des chapitres"
+  class="fixed top-1/2 right-7.5 z-60 hidden -translate-y-1/2 flex-col items-end gap-5 md:flex"
+>
+  {
+    chapters.map((chapter) => (
+      <a
+        href={`#${chapter.id}`}
+        class="group flex items-center justify-end gap-3 font-mono text-[11.5px] leading-none tracking-[0.14em] text-text no-underline opacity-45 transition-opacity duration-300 hover:opacity-100 focus-visible:opacity-100"
+      >
+        <span>{chapter.number} · {chapter.navLabel}</span>
+        <span
+          class="block size-2 flex-none rounded-full"
+          style={`background:${dotColor[chapter.accent]};box-shadow:0 0 9px ${dotColor[chapter.accent]}cc;`}
+        >
+        </span>
+      </a>
+    ))
+  }
+</nav>
+
+<nav
+  aria-label="Navigation des chapitres"
+  class="fixed inset-x-0 bottom-0 z-60 flex items-stretch border-t border-white/8 bg-[rgba(6,8,14,.85)] backdrop-blur-md md:hidden"
+  style="padding-bottom:env(safe-area-inset-bottom);"
+>
+  {
+    chapters.map((chapter) => (
+      <a
+        href={`#${chapter.id}`}
+        class="group flex flex-1 flex-col items-center justify-center gap-1.5 py-2.5 font-mono text-[10.5px] tracking-[0.12em] text-dim no-underline transition-colors active:text-text"
+      >
+        <span
+          class="block size-2 flex-none rounded-full opacity-70 transition-opacity group-active:opacity-100"
+          style={`background:${dotColor[chapter.accent]};box-shadow:0 0 8px ${dotColor[chapter.accent]}cc;`}
+        >
+        </span>
+        {chapter.navLabel}
+      </a>
+    ))
+  }
+</nav>
